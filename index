@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Happy and Wahyu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #f8f3eb;
+      --grid-line: rgba(185, 168, 152, 0.22);
+      --text-dark: #221d1a;
+      --text-muted: #5c514a;
+      --rose-main: #c9868b;
+      --rose-soft: #e6b8bc;
+      --green-leaf: #5e7054;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e7dfd4;
+      color: var(--text-dark);
+      font-family: 'Pixelify Sans', sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .mobile-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: var(--bg-cream);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 6px 6px;
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    .pixel-font {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    /* COVER */
+    #cover {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      background-color: var(--bg-cream);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 6px 6px;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 44px 36px;
+      text-align: center;
+      transition: transform 0.75s ease, opacity 0.6s ease;
+    }
+
+    #cover.hide {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-names {
+      font-size: 22px;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    .cover-names .and {
+      display: block;
+      font-size: 13px;
+      margin: 6px 0;
+    }
+
+    .couple-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    .couple-stage img {
+      width: 195px;
+      height: auto;
+      image-rendering: pixelated;
+    }
+
+    .pixel-heart {
+      position: absolute;
+      font-size: 20px;
+      color: #d64545;
+      text-shadow: 2px 2px 0 #7a1c1c;
+    }
+
+    .heart-l { left: -26px; top: 38%; }
+    .heart-r { right: -26px; top: 20%; }
+
+    .cover-sub {
+      font-size: 12px;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .btn-open {
+      background: #fff;
+      color: var(--text-dark);
+      border: 3px solid var(--rose-main);
+      box-shadow: 0 4px 0 var(--rose-main);
+      padding: 12px 34px;
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .btn-open:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--rose-main);
+    }
+
+    /* HALAMAN UTAMA */
+    .invitation-body {
+      padding: 48px 34px 72px;
+      text-align: center;
+    }
+
+    section.block {
+      margin-bottom: 54px;
+    }
+
+    .floral-divider {
+      font-size: 15px;
+      letter-spacing: 3px;
+      color: var(--green-leaf);
+      margin: 18px auto;
+    }
+
+    .floral-divider span {
+      color: var(--rose-main);
+    }
+
+    /* 1. QUOTE & VINYL */
+    .opening-title {
+      font-size: 14px;
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    .opening-names {
+      font-size: 22px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .opening-names span {
+      display: block;
+      font-size: 13px;
+      margin: 6px 0;
+    }
+
+    .quote-box {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .vinyl-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .vinyl-disc {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--rose-main) 0 14px, #242120 15px 100%);
+      border: 3px solid #242120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 10px;
+    }
+
+    .vinyl-disc.playing {
+      animation: spinDisc 4s linear infinite;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .btn-play {
+      background: var(--rose-soft);
+      color: var(--text-dark);
+      border: 2px solid #242120;
+      box-shadow: 3px 3px 0 #242120;
+      padding: 8px 18px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    /* 2. BRIDE & GROOM */
+    .section-heading {
+      font-size: 20px;
+      line-height: 1.4;
+      margin-bottom: 22px;
+    }
+
+    .person-name {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .parents-text {
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* 3. SAVE THE DATE, EVENT & LOCATION */
+    .date-line {
+      font-size: 15px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .event-item {
+      margin: 22px 0;
+    }
+
+    .event-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .event-name {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .event-detail {
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .venue-name {
+      font-size: 17px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn-pixel-action {
+      display: inline-block;
+      background: var(--rose-soft);
+      color: var(--text-dark);
+      border: 2px solid #242120;
+      box-shadow: 3px 3px 0 #242120;
+      padding: 10px 18px;
+      font-size: 11px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* 4. WEDDING GIFT */
+    .gift-frame {
+      border: 4px dashed var(--rose-main);
+      background: rgba(255, 255, 255, 0.55);
+      padding: 20px 16px;
+      margin-top: 14px;
+    }
+
+    .bank-info {
+      font-size: 17px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    /* 5. RSVP */
+    .rsvp-sub {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .rsvp-copy {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* 6. CLOSING */
+    .closing-title {
+      font-size: 20px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .closing-sign {
+      margin-top: 18px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .closing-sign strong {
+      display: block;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <!-- COVER -->
+    <div id="cover">
+      <div class="floral-divider">✿ <span>❀</span> ✿</div>
+
+      <div>
+        <h1 class="pixel-font cover-names">
+          Claudya
+          <span class="and">and</span>
+          Andhika
+        </h1>
+      </div>
+
+      <div class="couple-stage">
+        <span class="pixel-heart heart-l">♥</span>
+        <img src="pengantin.png" alt="Pixel Bride and Groom" onerror="this.src='https://placehold.co/195x230/f8f3eb/221d1a?text=Sprite+Pengantin'" />
+        <span class="pixel-heart heart-r">♥</span>
+      </div>
+
+      <div>
+        <p class="pixel-font cover-sub">we are<br>getting<br>married</p>
+        <button class="pixel-font btn-open" onclick="openInv()">OPEN</button>
+      </div>
+    </div>
+
+    <!-- KONTEN UTAMA -->
+    <div class="invitation-body">
+      <!-- PEMBUKA & MUSIK -->
+      <section class="block">
+        <p class="opening-title">The Wedding of</p>
+        <h2 class="pixel-font opening-names">
+          Happy
+          <span>and</span>
+          Wahyu
+        </h2>
+        <p class="quote-box">
+          "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."<br>
+          <strong>QS. Ar-Rum : 21</strong>
+        </p>
+
+        <div class="vinyl-area">
+          <span>♪</span>
+          <div id="vinyl" class="vinyl-disc pixel-font">♪</div>
+          <button id="playBtn" class="pixel-font btn-play" onclick="toggleMusic()">PLAY</button>
+          <span>♫</span>
+        </div>
+        <!-- GANTI URL AUDIO DI BAWAH DENGAN FILE LAGU PILIHANMU -->
+        <audio id="bgMusic" loop src=""></audio>
+      </section>
+
+      <div class="floral-divider">🌿 <span>✿</span> 🌿</div>
+
+      <!-- BRIDE & GROOM -->
+      <section class="block">
+        <h2 class="pixel-font section-heading">Bride &amp; Groom</h2>
+
+        <p class="person-name">Happy Retinaimah</p>
+        <p class="parents-text">Putri Kedua dari<br>Bapak Ujang Imron<br>dan Ibu Dewi Sartika</p>
+
+        <div class="floral-divider"><span>♥</span></div>
+
+        <p class="person-name">Wahyu Gilang Satiaji</p>
+        <p class="parents-text">Putra Kedua dari<br>Bapak Rohana<br>dan Ibu Nunung Rokayah</p>
+
+        <div class="floral-divider">✿ <span>♥</span> ✿</div>
+      </section>
+
+      <!-- SAVE THE DATE, ACARA & LOKASI -->
+      <section class="block">
+        <h2 class="pixel-font section-heading">Save The Date</h2>
+        <p class="pixel-font date-line">23 . 12 . 2026</p>
+        <div class="floral-divider">🌿 <span>❀</span> 🌿</div>
+
+        <div class="event-item">
+          <span class="event-icon">💍</span>
+          <h3 class="event-name">Akad Nikah</h3>
+          <p class="event-detail">Rabu, 23 Desember 2026<br>Pukul 14.00 WIB</p>
+        </div>
+
+        <div class="event-item">
+          <span class="event-icon">🌸</span>
+          <h3 class="pixel-font" style="font-size: 16px;">Location</h3>
+          <p class="venue-name">Balai Sahabat Surabaya</p>
+          <!-- GANTI LINK GOOGLE MAPS -->
+          <a href="https://maps.google.com" target="_blank" class="pixel-font btn-pixel-action">Lihat Lokasi</a>
+        </div>
+      </section>
+
+      <div class="floral-divider">🌿 <span>❀</span> 🌿</div>
+
+      <!-- WEDDING GIFT -->
+      <section class="block">
+        <h2 class="pixel-font section-heading">Wedding Gift</h2>
+        <div class="gift-frame">
+          <p class="bank-info">
+            <strong>BCA</strong><br>
+            12334566<br>
+            a/n Wahyu
+          </p>
+          <button class="pixel-font btn-pixel-action" onclick="copyNumber('12334566')">📋 Copy</button>
+        </div>
+      </section>
+
+      <!-- RSVP -->
+      <section class="block">
+        <h2 class="pixel-font section-heading">Love Your<br>Wishes!</h2>
+        <p class="rsvp-sub">Kindly Confirm Your Attendance</p>
+        <p class="rsvp-copy">
+          Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk menjadi bagian dari hari bahagia kami. Mohon konfirmasikan kehadiran Anda melalui formulir RSVP yang tersedia.
+        </p>
+        <!-- GANTI LINK RSVP (Google Form / WhatsApp / Halaman Form) -->
+        <a href="https://forms.google.com" target="_blank" class="pixel-font btn-pixel-action">RSVP</a>
+      </section>
+
+      <div class="floral-divider">🌿 <span>❀</span> 🌿</div>
+
+      <!-- PENUTUP -->
+      <section class="block">
+        <h2 class="pixel-font closing-title">See You at Our<br>Wedding Day!</h2>
+        <p class="rsvp-copy">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restunya kami ucapkan terima kasih
+        </p>
+        <div class="closing-sign">
+          With Love
+          <strong>Wahyu &amp; Happy</strong>
+        </div>
+        <div class="floral-divider">✿ <span>❀</span> ✿</div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById('bgMusic');
+    const vinyl = document.getElementById('vinyl');
+    const playBtn = document.getElementById('playBtn');
+    let isPlaying = false;
+
+    function openInv() {
+      document.getElementById('cover').classList.add('hide');
+      if (audio.src) {
+        audio.play().then(() => {
+          isPlaying = true;
+          vinyl.classList.add('playing');
+          playBtn.textContent = 'PAUSE';
+        }).catch(() => {});
+      }
+    }
+
+    function toggleMusic() {
+      if (!audio.src) {
+        alert('Isi atribut src pada tag <audio id="bgMusic"> terlebih dahulu untuk memutar lagu.');
+        return;
+      }
+      if (!isPlaying) {
+        audio.play();
+        vinyl.classList.add('playing');
+        playBtn.textContent = 'PAUSE';
+        isPlaying = true;
+      } else {
+        audio.pause();
+        vinyl.classList.remove('playing');
+        playBtn.textContent = 'PLAY';
+        isPlaying = false;
+      }
+    }
+
+    function copyNumber(num) {
+      navigator.clipboard.writeText(num);
+      alert('Nomor rekening disalin: ' + num);
+    }
+  </script>
+</body>
+</html>
